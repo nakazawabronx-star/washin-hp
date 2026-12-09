@@ -2,9 +2,25 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow"><!-- 仮公開（GitHub）だけに入れる。本番のファイルには入れない -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>和信産業株式会社 | 学校制服・ユニフォーム・直営小売 | 長崎・佐世保</title>
   <meta name="description" content="長崎・佐世保を拠点に60年以上。学校制服・スポーツユニフォームの販売からオリジナル商品開発、直営小売まで地域・教育に寄り添う企業です。">
+  <!-- タブのアイコン（A案・社長が選定） -->
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="images/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- LINE・SNSで送ったときの共有画像（11/21）。URLは www.washin-sangyo.co.jp の前提＝11/24に髙﨑さんの答え（ドメイン名）で確定。違えば下の2か所を直す -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="和信産業株式会社">
+  <meta property="og:title" content="和信産業株式会社 | 学校制服・ユニフォーム・直営小売 | 長崎・佐世保">
+  <meta property="og:description" content="長崎・佐世保を拠点に60年以上。学校制服・スポーツユニフォームの販売からオリジナル商品開発、直営小売まで地域・教育に寄り添う企業です。">
+  <meta property="og:url" content="https://www.washin-sangyo.co.jp/">
+  <meta property="og:image" content="https://www.washin-sangyo.co.jp/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0077c2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -252,7 +268,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: url('images/hero_main.png') center/cover no-repeat;
+      background: url('images/hero_main.jpg') center/cover no-repeat;
     }
 
     .hero-overlay {
@@ -330,10 +346,10 @@
       opacity: 1;
     }
 
-    .hero-slide:nth-child(1) { background-image: url('images/hero_main.png'); }
-    .hero-slide:nth-child(2) { background-image: url('images/hero_slide2.png'); }
-    .hero-slide:nth-child(3) { background-image: url('images/hero_slide3.png'); }
-    .hero-slide:nth-child(4) { background-image: url('images/hero_slide4.png'); }
+    .hero-slide:nth-child(1) { background-image: url('images/hero_main.jpg'); }
+    .hero-slide:nth-child(2) { background-image: url('images/hero_slide2.jpg'); }
+    .hero-slide:nth-child(3) { background-image: url('images/hero_slide3.jpg'); }
+    .hero-slide:nth-child(4) { background-image: url('images/hero_slide4.jpg'); }
 
     /* スライドインジケーター */
     .hero-indicators {
@@ -591,7 +607,10 @@
     }
 
     .retail-cta {
-      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 20px;
     }
 
     /* ===== NEWS ===== */
@@ -655,9 +674,22 @@
     }
 
     /* ===== COMPANY ===== */
+    /* 背景＝本社の外観（撮影写真/本社/IMG_2566 を看板と建物中心にトリミング）を爽やかな青でうっすら（看板が見出しの左に来るよう右寄りにトリミング）。f.b.p. HPの店舗一覧と同じ見せ方（11/4 中澤さん） */
     #company {
       padding: 96px 0;
-      background: var(--color-bg-light);
+      background:
+        linear-gradient(180deg, rgba(0,119,194,.80) 0%, rgba(0,100,175,.86) 100%),
+        url("images/company_honsha.jpg") center 30% / cover no-repeat;
+    }
+    #company .section-label { color: #d6ecff; }
+    #company .section-title { color: #fff; }
+    @media (max-width: 768px) {
+      #company {
+        background:
+          linear-gradient(180deg, rgba(0,119,194,.74) 0%, rgba(0,100,175,.90) 420px, rgb(0,100,175) 100%),
+          url("images/company_honsha-m.jpg") center top / 100% auto no-repeat,
+          rgb(0,100,175);
+      }
     }
 
     .company-grid {
@@ -667,41 +699,43 @@
       align-items: start;
     }
 
+    .company-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
     .company-img-box {
-      position: relative;
       border-radius: 10px;
       overflow: hidden;
-      min-height: 420px;
+      height: 380px;
     }
 
     .company-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      min-height: 420px;
     }
 
-    .company-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10,30,55,0.82) 0%, rgba(10,30,55,0.2) 50%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 36px 32px;
+    .company-quote-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
     }
 
     .company-quote {
       font-family: var(--font-serif);
-      font-size: 0.95rem;
-      color: rgba(255,255,255,0.92);
+      font-size: 0.92rem;
+      color: var(--color-text);
       line-height: 1.9;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .company-president {
       font-size: 0.85rem;
-      color: rgba(255,255,255,0.75);
+      color: var(--color-text-sub);
+      font-weight: 600;
       text-align: right;
     }
 
@@ -780,7 +814,14 @@
     .contact-hours {
       font-size: 0.82rem;
       color: rgba(255,255,255,0.75);
-      margin-bottom: 28px;
+      margin-bottom: 12px;
+    }
+
+    .contact-email {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
     }
 
     /* ===== FOOTER ===== */
@@ -806,9 +847,17 @@
       font-weight: 700;
     }
 
+    .footer-address {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+      line-height: 1.7;
+    }
+
     .footer-nav {
       display: flex;
-      gap: 28px;
+      flex-wrap: wrap;
+      gap: 12px 28px;
       list-style: none;
     }
 
@@ -964,6 +1013,93 @@
         display: none;
       }
     }
+
+    /* 12/04 沿革 */
+    .company-history {
+      margin-top: 40px;
+    }
+    .company-history-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .company-history-table th {
+      width: 9em;
+    }
+    @media (max-width: 480px) {
+      .company-history-table th,
+      .company-history-table td {
+        display: block;
+        width: auto;
+        padding: 4px 4px;
+        border-bottom: none;
+      }
+      .company-history-table th {
+        padding-top: 14px;
+        color: var(--color-primary);
+      }
+      .company-history-table td {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .company-history .company-table-wrap {
+        padding: 20px;
+      }
+    }
+
+    /* 12/05 本社ショールーム */
+    .showroom {
+      margin: 0 0 32px;
+      padding: 32px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    .showroom-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 4px 0 6px;
+    }
+    .showroom-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-sub);
+      margin-bottom: 20px;
+    }
+    .showroom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .showroom-grid figure { margin: 0; }
+    .showroom-grid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .showroom-grid figcaption {
+      font-size: 0.8rem;
+      color: var(--color-text-sub);
+      margin-top: 6px;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .showroom { padding: 22px 18px; }
+      .showroom-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 6px;
+      }
+      .showroom-grid figure {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+      }
+    }
   </style>
 </head>
 <body>
@@ -984,7 +1120,6 @@
       </button>
       <div class="nav-contact-info">
         <div class="nav-phone">0956-33-2233</div>
-        <div class="nav-hours">平日 9:00〜17:00 受付</div>
       </div>
     </div>
     <nav class="nav-bottom" id="nav-bottom">
@@ -994,7 +1129,6 @@
         <li><a href="#carry">キャリーケース開発・販売</a></li>
         <li><a href="#retail">小売事業</a></li>
         <li><a href="#company">会社情報</a></li>
-        <li><a href="#news">お知らせ</a></li>
         <li><a href="#contact">お問い合わせ</a></li>
       </ul>
     </nav>
@@ -1063,7 +1197,7 @@
       <!-- Business 01 -->
       <div class="biz-item fade-in" id="school">
         <div class="biz-img">
-          <img src="images/biz_uniform.png" alt="学校制服事業">
+          <img src="images/biz_uniform.jpg" alt="学校制服事業">
         </div>
         <div class="biz-text">
           <div class="biz-number">Business 01</div>
@@ -1074,10 +1208,24 @@
         </div>
       </div>
 
+      <!-- 12/05 本社ショールーム（副社長がプロに頼んだ12/1撮影の写真を整えたもの）。写真の差し替えは images フォルダの showroom_（winter・summer・store）.jpg を入れ替えるだけ -->
+      <div class="showroom fade-in" id="showroom">
+        <div class="showroom-head">
+          <div class="biz-number">Showroom</div>
+          <h3 class="showroom-title">ステップワン 本社ショールーム</h3>
+          <p class="showroom-desc">佐世保の本社内にある制服専門店「ステップワン」では、制服の採寸やご相談を承っています。</p>
+        </div>
+        <div class="showroom-grid">
+          <figure><img src="images/showroom_winter.jpg" alt="冬服のブレザー" loading="lazy"><figcaption>冬服（ブレザー）</figcaption></figure>
+          <figure><img src="images/showroom_summer.jpg" alt="夏服のポロシャツ" loading="lazy"><figcaption>夏服（ポロシャツ）</figcaption></figure>
+          <figure><img src="images/showroom_store.jpg" alt="ステップワンの売り場" loading="lazy"><figcaption>売り場</figcaption></figure>
+        </div>
+      </div>
+
       <!-- Business 02 -->
       <div class="biz-item fade-in" style="direction: rtl;" id="sports">
         <div class="biz-img">
-          <img src="images/biz_sports.png" alt="スポーツ・ユニフォーム事業" style="direction:ltr;">
+          <img src="images/biz_sports.jpg" alt="スポーツ・ユニフォーム事業" style="direction:ltr;">
         </div>
         <div class="biz-text" style="direction: ltr;">
           <div class="biz-number">Business 02</div>
@@ -1090,7 +1238,7 @@
       <!-- Business 03 -->
       <div class="biz-item fade-in" id="carry">
         <div class="biz-img">
-          <img src="images/biz_carrybag.png" alt="オリジナルキャリーケース WS-0707">
+          <img src="images/biz_carrybag.jpg" alt="オリジナルキャリーケース WS-0707">
         </div>
         <div class="biz-text">
           <div class="biz-number">Business 03</div>
@@ -1116,7 +1264,7 @@
 
         <div class="brand-card fade-in">
           <div class="brand-card-img">
-            <img src="images/brand_fabrics.png" alt="Fabrics">
+            <img src="images/brand_fabrics.jpg" alt="Fabrics アミュプラザ長崎店">
           </div>
           <div class="brand-card-body">
             <div class="brand-name">Fabrics</div>
@@ -1127,7 +1275,7 @@
 
         <div class="brand-card fade-in">
           <div class="brand-card-img">
-            <img src="images/brand_bronx.png" alt="BRONX">
+            <img src="images/brand_bronx.jpg" alt="BRONX イオンモール大牟田店">
           </div>
           <div class="brand-card-body">
             <div class="brand-name">BRONX</div>
@@ -1138,54 +1286,26 @@
 
         <div class="brand-card fade-in">
           <div class="brand-card-img">
-            <img src="images/brand_pourmonsieur.png" alt="Pour Monsieur">
+            <img src="images/brand_pourmonsieur.jpg" alt="Pour Monsieur させぼ五番街店">
           </div>
           <div class="brand-card-body">
             <div class="brand-name">Pour Monsieur</div>
             <div class="brand-sub">プールムッシュ &middot; Mens Select</div>
-            <p class="brand-desc">"ファッションにスパイスを" 日頃のファッションに一味付け加えるアイテムとして、帽子・バッグを集めたセレクトショップ。CHUMS・NEWERA・THE NORTH FACE・Lee・Championなど国内外からセレクト。</p>
+            <p class="brand-desc">"ファッションにスパイスを" 日頃のファッションに一味付け加えるアイテムとして、帽子・バッグを集めたセレクトショップ。CHUMS・NEW ERA®・THE NORTH FACE・Lee・Championなど国内外からセレクト。</p>
           </div>
         </div>
 
       </div>
 
       <div class="retail-cta fade-in">
-        <a href="https://www.bronx.jp/" target="_blank" rel="noopener" class="btn btn-primary">店舗情報・オンラインショップはこちら &rarr;</a>
+        <!-- 11/4 中澤さん：店舗情報＝f.b.p. HPの店舗一覧、オンラインショップ＝f.b.p.通販（旧 bronx.jp から差し替え） -->
+        <a href="https://fbp1958.com/#shop" target="_blank" rel="noopener" class="btn btn-primary">店舗の情報はこちら &rarr;</a>
+        <a href="https://fbp-online.shop-pro.jp/" target="_blank" rel="noopener" class="btn btn-primary">オンラインショップはこちら &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== NEWS ===== -->
-  <section id="news">
-    <div class="container">
-      <div class="section-header fade-in">
-        <div class="section-label">News</div>
-        <h2 class="section-title">お知らせ</h2>
-      </div>
-
-      <div class="news-grid">
-
-        <div class="news-card fade-in">
-          <div class="news-date">2025.04.01</div>
-          <span class="news-tag">お知らせ</span>
-          <div class="news-title">2025年度 新入学・制服受付のご案内</div>
-        </div>
-
-        <div class="news-card fade-in">
-          <div class="news-date">2025.03.15</div>
-          <span class="news-tag news-tag--recruit">採用</span>
-          <div class="news-title">2026年度 新卒採用情報を公開しました</div>
-        </div>
-
-        <div class="news-card fade-in">
-          <div class="news-date">2025.02.01</div>
-          <span class="news-tag news-tag--product">商品</span>
-          <div class="news-title">春夏新作ユニフォームのラインアップを更新しました</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
+  <!-- 11/18 お知らせ欄は削除（仮の文だったため・中澤さん） -->
 
   <!-- ===== COMPANY ===== -->
   <section id="company">
@@ -1197,15 +1317,16 @@
 
       <div class="company-grid">
 
-        <div class="company-img-box fade-in">
-          <img src="images/president.png" alt="代表取締役会長 浦山政信"
-               style="width:100%;height:100%;object-fit:cover;object-position:top;">
-          <div class="company-overlay">
+        <div class="company-left-col fade-in">
+          <div class="company-img-box">
+            <img src="images/president.jpg" alt="代表取締役 浦山政昭"
+                 style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+          </div>
+          <div class="company-quote-card">
             <p class="company-quote">
-              『企業は人なり』と申します。<br>
-              私は、1958年に学生衣料専門商社を設立し「人と人との繋がりを大切に」との思いで永年経営を続けて参りました。お客様や共に働く社員との繋がりを大切にする『この思い』を貫いたからこそ、創業60周年を迎えることができました。これからも『新しい和信産業』にご期待いただきたいと思います。
+              当社は、昭和33年に学生服等衣料卸売で創業して68年、主たる業績を卸売業にて運営してまいりましたが、業界における時代の流れ変容に対応すべく、近年は卸売を全業績の3割に留め、小売（直販）を7割に拡大するなど、業種・業態の変更を強力に進めてきました。これからもチャレンジマインドで前進して参ります。
             </p>
-            <p class="company-president">代表取締役 会長　浦山 政信</p>
+            <p class="company-president">代表取締役　浦山 政昭</p>
           </div>
         </div>
 
@@ -1218,7 +1339,7 @@
               </tr>
               <tr>
                 <th>代表</th>
-                <td>代表取締役 会長　浦山 政信</td>
+                <td>代表取締役　浦山 政昭</td>
               </tr>
               <tr>
                 <th>設立</th>
@@ -1229,12 +1350,12 @@
                 <td>1,000万円</td>
               </tr>
               <tr>
-                <th>年商</th>
-                <td>13億52百万円（令和4年6月期）</td>
+                <th>年商</th><!-- 11/19 西東次長の返事で更新 -->
+                <td>13億77百万円（令和8年6月期）</td>
               </tr>
               <tr>
                 <th>従業員</th>
-                <td>40名</td>
+                <td>78名</td>
               </tr>
               <tr>
                 <th>所在地</th>
@@ -1249,6 +1370,10 @@
                 <td>0956-33-2166</td>
               </tr>
               <tr>
+                <th>メール</th>
+                <td><a href="mailto:info@washin-sangyo.co.jp" style="color:var(--color-primary);">info@washin-sangyo.co.jp</a></td>
+              </tr>
+              <tr>
                 <th>業種</th>
                 <td>衣料品卸売業・直営小売事業</td>
               </tr>
@@ -1256,6 +1381,93 @@
           </table>
         </div>
 
+      </div>
+
+      <!-- 12/04 沿革を追加（髙﨑さんの依頼）。中身は旧HP（info/data/enkaku.html）のまま。令和元年より後は髙﨑さんが確認中＝届いたら下に足す -->
+      <div class="company-history fade-in" id="history">
+        <h3 class="company-history-title">沿革</h3>
+        <div class="company-table-wrap">
+          <table class="company-table company-history-table">
+            <tbody>
+              <tr>
+                <th>昭和33年8月</th>
+                <td>現会長以下3名で学生衣料専門商社「乃木服佐世保販売㈱」を設立</td>
+              </tr>
+              <tr>
+                <th>昭和45年9月</th>
+                <td>取り扱い商品の多様化と発展に伴い現社名である「和信産業㈱」へ商号変更</td>
+              </tr>
+              <tr>
+                <th>昭和46年7月</th>
+                <td>卸本町新社屋完成と同時に移転（敷地250坪／建物200坪）</td>
+              </tr>
+              <tr>
+                <th>昭和50年7月</th>
+                <td>広域の優良専門店の得意先開拓を目指して福岡支店開設</td>
+              </tr>
+              <tr>
+                <th>昭和58年2月</th>
+                <td>本館、別館を統合する目的で550坪の用地購入。本館、別館全面移転</td>
+              </tr>
+              <tr>
+                <th>昭和58年7月</th>
+                <td>FRCビル内の福岡支店を福岡流通センター内へ新社屋買収・移転</td>
+              </tr>
+              <tr>
+                <th>平成14年9月</th>
+                <td>直営店 ファブリックスを長崎アミュプラザ内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成15年9月</th>
+                <td>直営店 ブロンクス長崎店を長崎夢彩都内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成18年4月</th>
+                <td>直営店 ブロンクス博多店を福岡市のゆめタウン博多店にオープン</td>
+              </tr>
+              <tr>
+                <th>平成18年12月</th>
+                <td>直営店 ブロンクスはません店を熊本県熊本市のゆめタウンはません内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成21年12月</th>
+                <td>直営店 ブロンクス小倉店をリバーウォーク北九州デコシティ内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成23年4月</th>
+                <td>直営店 ブロンクス木の葉モール橋本店を福岡市西区 木の葉モール橋本内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成24年3月</th>
+                <td>直営店 ブロンクス福津店を福岡県福津市のイオンモール福津内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成24年11月</th>
+                <td>佐世保市卸本町17-1に物流センター購入（敷地500坪／建物延562坪）</td>
+              </tr>
+              <tr>
+                <th>平成25年10月</th>
+                <td>フランチャイズ ファブリクス鹿児島店をN'sCITY内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成27年12月</th>
+                <td>直営店 ブロンクス常滑店を愛知県常滑市のイオンモール常滑内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成29年4月</th>
+                <td>直営店 ブロンクスココサ熊本店を熊本市のCOCOSA（ココサ）店内にオープン</td>
+              </tr>
+              <tr>
+                <th>平成30年8月</th>
+                <td>和信産業創立60周年</td>
+              </tr>
+              <tr>
+                <th>令和元年3月</th>
+                <td>100％子会社「㈱ザ・インポート」を合併<br>小売店「プールムッシュ」佐世保店、佐賀店、大分店、岡山店4店舗グループ化<br>これにより小売事業13店舗展開となる</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -1270,7 +1482,7 @@
         </div>
         <div class="contact-right fade-in">
           <div class="contact-phone">0956-33-2233</div>
-          <div class="contact-hours">平日 9:00〜17:00 受付</div>
+          <div class="contact-email">info@washin-sangyo.co.jp</div>
           <a href="mailto:info@washin-sangyo.co.jp" class="btn btn-outline-white">メールでのお問い合わせ &rarr;</a>
         </div>
       </div>
@@ -1278,16 +1490,23 @@
   </section>
 
   <!-- ===== FOOTER ===== -->
+  <!-- 11/18 フッターを新しく（中澤さん）：採用情報（お知らせ欄）を外し、住所・電話・小売のリンクを追加。年は自動で今年になる -->
   <footer>
     <div class="footer-inner">
-      <div class="footer-brand">和信産業株式会社</div>
+      <div>
+        <div class="footer-brand">和信産業株式会社</div>
+        <div class="footer-address">〒857-1162 長崎県佐世保市卸本町27-1<br>TEL 0956-33-2233 ／ FAX 0956-33-2166</div>
+      </div>
       <ul class="footer-nav">
-        <li><a href="#company">会社情報</a></li>
         <li><a href="#business">業務内容</a></li>
-        <li><a href="#news">採用情報</a></li>
+        <li><a href="#retail">小売事業</a></li>
+        <li><a href="#company">会社情報</a></li>
         <li><a href="#contact">お問い合わせ</a></li>
+        <li><a href="https://fbp1958.com/" target="_blank" rel="noopener">f.b.p. 公式サイト</a></li>
+        <li><a href="https://fbp-online.shop-pro.jp/" target="_blank" rel="noopener">オンラインショップ</a></li>
+        <li><a href="privacy.html">プライバシーポリシー</a></li>
       </ul>
-      <div class="footer-copy">&copy; 2025 Washin Sangyo Co., Ltd. All Rights Reserved.</div>
+      <div class="footer-copy">&copy; <span id="copy-year">2026</span> Washin Sangyo Co., Ltd. All Rights Reserved.</div>
     </div>
   </footer>
 
@@ -1323,6 +1542,9 @@
     }, { threshold: 0.12 });
 
     fadeEls.forEach(el => observer.observe(el));
+
+    // フッターの年を今年にする
+    document.getElementById('copy-year').textContent = new Date().getFullYear();
   </script>
 
   <script>
